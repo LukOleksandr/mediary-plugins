@@ -1,7 +1,7 @@
 {
 	"id": "mangalib",
 	"name": "MangaLib",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"type": "manga-provider",
 	"author": "Mediary community",
 	"description": "Manga in Russian from MangaLib (mangalib.me), through the API its own site uses; every translation team of a chapter is a copy of its own.",
@@ -24,8 +24,9 @@
 		"api2.mangalib.me",
 		"mangalib.me",
 		"*.imglib.info",
-		"*.cdnlibs.org"
+		"*.cdnlibs.org",
+		"cover.mangalib.me"
 	],
 	"payload": "https://raw.githubusercontent.com/LukOleksandr/mediary-plugins/main/mangalib/plugin.js",
-	"sha256": "0139b5635d42417c5e81aad6f68ecd45c6c31f85518d45d4fe81b97463c3ad54"
+	"sha256": "8b295ab51123d4654b1319bd88f82a0f6f53155786cb579deda323378b1aa62a"
 }

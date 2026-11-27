@@ -12,7 +12,8 @@ const SITE_ID = '1'
 
 /**
  * @typedef {{ id?: number, name?: string, rus_name?: string, eng_name?: string, slug_url?: string,
- *   releaseDateString?: string, type?: { label?: string } }} SiteSeries
+ *   releaseDateString?: string, type?: { label?: string }, status?: { label?: string },
+ *   cover?: { thumbnail?: string, default?: string } }} SiteSeries
  * @typedef {{ name?: string }} Team
  * @typedef {{ branch_id?: number | null, created_at?: string, teams?: Team[] }} Branch
  * @typedef {{ volume?: string, number?: string, name?: string | null, branches?: Branch[] }} SiteChapter
@@ -60,11 +61,23 @@ class Provider {
 
 		return found
 			.filter(s => s.slug_url)
-			.map(s => ({
-				id: s.slug_url ?? '',
-				title: s.name || s.eng_name || s.rus_name || '',
-				detail: [s.rus_name, s.type?.label, s.releaseDateString].filter(Boolean).join(' · ')
-			}))
+			.map(s => {
+				const original = s.name || s.eng_name || ''
+				const title = s.rus_name || original
+
+				return {
+					id: s.slug_url ?? '',
+					title,
+					originalTitle: original !== title ? original : undefined,
+					cover: s.cover?.thumbnail || s.cover?.default,
+					// The covers' host, like the pages', answers only the site.
+					coverReferer: SITE,
+					// "1997 г."
+					year: Number(/\d{4}/.exec(s.releaseDateString ?? '')?.[0]) || undefined,
+					languages: ['ru'],
+					detail: [s.type?.label, s.status?.label].filter(Boolean).join(' · ')
+				}
+			})
 	}
 
 	/**

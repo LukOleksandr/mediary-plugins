@@ -25,14 +25,15 @@ PLUGINS = {
     'mangalib': {
         'type': 'manga-provider',
         'name': 'MangaLib',
-        'version': '1.0.0',
+        'version': '1.1.0',
         'author': 'Mediary community',
         'description': 'Manga in Russian from MangaLib (mangalib.me), through the API its own site uses; every translation team of a chapter is a copy of its own.',
         'lang': 'ru',
         'homepage': 'https://mangalib.me',
         'icon': 'https://mangalib.me/static/images/logo/ml/icon-180.png',
-        # The API, the site as the images' referrer, and the image servers it names.
-        'network': ['api2.mangalib.me', 'mangalib.me', '*.imglib.info', '*.cdnlibs.org'],
+        # The API, the site as the images' referrer, the image servers it names,
+        # and the covers' host.
+        'network': ['api2.mangalib.me', 'mangalib.me', '*.imglib.info', '*.cdnlibs.org', 'cover.mangalib.me'],
         'config': [
             {
                 'name': 'server',
@@ -46,14 +47,15 @@ PLUGINS = {
     'slashlib': {
         'type': 'manga-provider',
         'name': 'SlashLib',
-        'version': '1.0.0',
+        'version': '1.1.0',
         'author': 'Mediary community',
         'description': "Manga in Russian from SlashLib (slashlib.me), MangaLib's sister site for BL titles, through the API both use. Some titles are 18+.",
         'lang': 'ru',
         'homepage': 'https://slashlib.me',
         'icon': 'https://mangalib.me/static/images/logo/sl/icon-180.png',
-        # The API it shares with MangaLib, the site as the images' referrer, its image servers.
-        'network': ['api2.mangalib.me', 'slashlib.me', '*.hentaicdn.org'],
+        # The API it shares with MangaLib, the site as the images' referrer, its image
+        # servers, and the covers' host, MangaLib's too.
+        'network': ['api2.mangalib.me', 'slashlib.me', '*.hentaicdn.org', 'cover.mangalib.me'],
         'config': [
             {
                 'name': 'server',
@@ -67,14 +69,14 @@ PLUGINS = {
     'mangahub': {
         'type': 'manga-provider',
         'name': 'MangaHub',
-        'version': '1.0.0',
+        'version': '1.1.0',
         'author': 'Mediary community',
         'description': 'Manga in Russian from MangaHub (mangahub.ru), read from its pages.',
         'lang': 'ru',
         'homepage': 'https://mangahub.ru',
         'icon': 'https://p1.statichub.org/icons/apple-touch-icon.png',
-        # The site, and the image hosts its scans are on.
-        'network': ['mangahub.ru', '*.statichub.org'],
+        # The site, the image hosts its scans are on, and the covers' host.
+        'network': ['mangahub.ru', '*.statichub.org', 'static.hubnt.net'],
     },
     'zazaza': {
         'type': 'manga-provider',

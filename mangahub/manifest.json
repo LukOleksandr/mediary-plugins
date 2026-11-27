@@ -1,7 +1,7 @@
 {
 	"id": "mangahub",
 	"name": "MangaHub",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"type": "manga-provider",
 	"author": "Mediary community",
 	"description": "Manga in Russian from MangaHub (mangahub.ru), read from its pages.",
@@ -10,8 +10,9 @@
 	"icon": "https://p1.statichub.org/icons/apple-touch-icon.png",
 	"network": [
 		"mangahub.ru",
-		"*.statichub.org"
+		"*.statichub.org",
+		"static.hubnt.net"
 	],
 	"payload": "https://raw.githubusercontent.com/LukOleksandr/mediary-plugins/main/mangahub/plugin.js",
-	"sha256": "5a704223922428cca6e3830328c527eeefebefe56a34006d7226e1801dc32ecb"
+	"sha256": "e7acca4f022cb96b7ca0883f803a668b1f55fdf72861f59127ecaa762b2a6d67"
 }

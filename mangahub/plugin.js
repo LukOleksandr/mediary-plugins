@@ -43,15 +43,27 @@ class Provider {
 
 		return doc
 			.find('a[href^="/title/"]')
-			.map((_, link) => ({
-				id: (link.attr('href') ?? '').replace(/^\/title\//, ''),
-				title: squash(link.find('.fw-bold').text()),
-				detail: link
+			.map((_, link) => {
+				// "Ван Пис / One Piece"
+				const [title = '', ...others] = squash(link.find('.fw-bold').text()).split(' / ')
+				const original = others.join(' / ')
+				const facts = link
 					.find('.text-muted')
 					.map((__, el) => squash(el.text()))
 					.filter(Boolean)
-					.join(' · ')
-			}))
+				const year = facts.find(fact => /^\d{4}$/.test(fact))
+				const cover = link.find('img').attr('src') ?? ''
+
+				return {
+					id: (link.attr('href') ?? '').replace(/^\/title\//, ''),
+					title,
+					originalTitle: original && original !== title ? original : undefined,
+					cover: cover.startsWith('//') ? 'https:' + cover : cover || undefined,
+					year: year ? Number(year) : undefined,
+					languages: ['ru'],
+					detail: facts.filter(fact => fact !== year).join(' · ')
+				}
+			})
 			.filter(series => series.id && series.title)
 	}
 

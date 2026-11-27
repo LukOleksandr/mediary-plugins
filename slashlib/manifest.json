@@ -1,7 +1,7 @@
 {
 	"id": "slashlib",
 	"name": "SlashLib",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"type": "manga-provider",
 	"author": "Mediary community",
 	"description": "Manga in Russian from SlashLib (slashlib.me), MangaLib's sister site for BL titles, through the API both use. Some titles are 18+.",
@@ -23,8 +23,9 @@
 	"network": [
 		"api2.mangalib.me",
 		"slashlib.me",
-		"*.hentaicdn.org"
+		"*.hentaicdn.org",
+		"cover.mangalib.me"
 	],
 	"payload": "https://raw.githubusercontent.com/LukOleksandr/mediary-plugins/main/slashlib/plugin.js",
-	"sha256": "7599c77ef8b0dbfd9475ca58585b2e40fb909e0cd77a1024fd35d64a3960a583"
+	"sha256": "e234068ca63a8e14ba929f2e3ec9ff29506ea712fdac1987bac87f4f3890e67b"
 }
